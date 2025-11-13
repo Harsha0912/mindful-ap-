@@ -1,0 +1,23 @@
+import { Moon, Sun } from 'lucide-react';
+import { Theme } from '../types';
+
+interface ThemeToggleProps {
+  theme: Theme;
+  onToggle: () => void;
+}
+
+export const ThemeToggle = ({ theme, onToggle }: ThemeToggleProps) => {
+  return (
+    <button
+      onClick={onToggle}
+      className="p-2 rounded-lg bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 transition-colors"
+      aria-label="Toggle theme"
+    >
+      {theme === 'light' ? (
+        <Moon size={20} className="text-gray-700" />
+      ) : (
+        <Sun size={20} className="text-yellow-400" />
+      )}
+    </button>
+  );
+};
